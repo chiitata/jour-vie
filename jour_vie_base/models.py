@@ -1,7 +1,10 @@
 from django.db import models
-from django.contrib.auth.models import AbstractUser
+from accounts.models import CustomUser
 
 # Create your models here.
 
-
+class Video(models.Model):
+    title = models.CharField()
+    thumbnail = models.ImageField()
+    view_count = models.IntegerField()
 
