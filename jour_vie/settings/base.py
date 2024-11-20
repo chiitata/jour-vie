@@ -24,7 +24,13 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "pipeline",
+
+    "jour_vie_base",
+    # "accounts.apps.AccountsConfig",
+    "accounts"
 ]
+
+AUTH_USER_MODEL = 'accounts.CustomUser'
 
 MIDDLEWARE = [
     # "jour_vie.middleware.HealthCheckMiddleware",  # required for ALB health check
