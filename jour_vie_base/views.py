@@ -1,7 +1,53 @@
+# from accounts.models import CustomUser
+from django.db.models import Q  # ,Max, OuterRef, Subquery,  Value
+from django.shortcuts import render
 from django.views import generic
 
+from jour_vie_base.models import Video
+
+# from django.contrib.auth.decorators import login_required
+# from django.db.models.functions import Coalesce
+
+# from accounts.models import CustomUser
+
+# from django.contrib.auth.decorators import login_required
+# from django.db.models.functions import Coalesce
 # Create your views here.
 
 
 class IndexView(generic.TemplateView):
     template_name = "index.html"
+
+
+def home_view(request):
+    login_user = request.user
+
+    query = request.GET.get("query")
+
+    videos_found = Video.objects.all().order_by(
+        "uploaded_date"
+    )  # 取りあえず全部ビデオ持ってきます。
+    if query:
+        videos_found = Video.objects.filter(
+            Q(uploaded_by__icontains=query) | Q(email__icontains=query) | Q(title__icontains=query)
+        )
+    # friends_found= CustomUser.objects.exclude(id=login_user.id)
+
+    videos = []
+
+    for video in videos_found:
+        videos.append(
+            [
+                video,
+                video.title,
+                video.uploaded_by.icon,
+                video.uploaded_by,
+                video.view_count,
+                video.uploaded_date,
+            ]
+        )
+
+    params = {"videos": videos, "user": login_user}
+
+    return render(request, "jour_vie_base/home.html", params)
+    # return render(request, "jour_vie_base/home.html")
