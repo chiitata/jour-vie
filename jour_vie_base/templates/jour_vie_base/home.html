@@ -9,6 +9,35 @@
 
 <body>
   <h2>jourvie</h2>
+
+  {% for video  in videos %}
+
+    <div class="user_tag">
+        <div>
+            {% if video.thumbnail %}
+            <img src="{{ video.thumbnail.url }}"   class="thumbnail"/>
+            {% else %}
+
+            {% endif %}
+        </div>
+        <div class="username">{{video.uploaded_by}}</div>
+
+
+        {% comment %} {% if video.detail_text %}
+        <div class="created_at">{{video.detail_text}}</div>
+        {% endif %} {% endcomment %}
+            {% comment %} {% if get_message.sender|stringformat:"s"　== userlist.username|stringformat:"s" %} {% endcomment %}
+                {% comment %} classから引っ張ってきた情報同士を比較するときは|stringformat:"s"で文字列にしないといけないようですね、class固有のtypeがあるようだ {% endcomment %}
+    </div>
+
+  {% endfor %}
+
+  <div>
+    ログイン中のユーザー:{{user}}
+    </div>
+  <div>{{videos}}</div>
+  <img src="{{ video.thumbnail.url }}"   class="thumbnail"/>
+  <div>{{video.detail_text}}</div>
 </body>
 
 </html>

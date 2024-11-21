@@ -39,11 +39,13 @@ def home_view(request):
         videos.append(
             [
                 video,
-                video.title,
-                video.uploaded_by.icon,
-                video.uploaded_by,
-                video.view_count,
-                video.uploaded_date,
+                # video.thumbnail,
+                # video.video_path,
+                # video.title,
+                # video.uploaded_by.icon,
+                # video.uploaded_by,
+                # video.view_count,
+                # video.uploaded_date,
             ]
         )
 

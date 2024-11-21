@@ -46,7 +46,7 @@ class Like(models.Model):
     )
 
     def __str__(self):
-        return self.people_who_like
+        return self.favorite_video
 
 
 class Comment(models.Model):
