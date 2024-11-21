@@ -26,7 +26,7 @@ INSTALLED_APPS = [
     "pipeline",
 
     "jour_vie_base",
-    # "accounts.apps.AccountsConfig",
+
     "accounts"
 ]
 
