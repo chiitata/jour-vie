@@ -1,0 +1,12 @@
+.base_header {
+  background-color: #0b5;
+  height: 8vh;
+}
+
+.base_footer {
+  background-color: #0b5;
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+}

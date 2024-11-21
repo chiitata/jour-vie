@@ -1,3 +1,7 @@
+from django.views import generic
+
 # Create your views here.
 
-# 中村担当
+
+class IndexView(generic.TemplateView):
+    template_name = "index.html"
