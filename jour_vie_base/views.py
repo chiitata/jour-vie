@@ -25,15 +25,14 @@ def home_view(request):
     query = request.GET.get("query")
 
     videos_found = Video.objects.all().order_by(
-        "uploaded_date"
+        "-uploaded_date"
     )  # 取りあえず全部ビデオ持ってきます。
     if query:
         videos_found = Video.objects.filter(
             Q(uploaded_by__username__icontains=query)
-            | Q(uploaded_by__email__icontains=query)
             | Q(title__icontains=query)
             | Q(tags__tag_name__icontains=query)
-        )
+        ).order_by("-uploaded_date")
     # friends_found= CustomUser.objects.exclude(id=login_user.id)
 
     videos = []

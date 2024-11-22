@@ -58,4 +58,4 @@ class Comment(models.Model):
     commented_date = models.DateTimeField(default=timezone.now)
 
     def __str__(self):
-        return str(self.commented_on.title)
+        return self.commented_on.title
