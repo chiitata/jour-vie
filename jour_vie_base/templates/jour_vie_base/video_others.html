@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+{% load humanize %}
+{% block extra_style %}
+<link rel="stylesheet"
+          type="text/css"
+          href='{% static "jour_vie_base/css/video_others.css" %}' />
+{% endblock extra_style %}
+{% block title %}home{% endblock %}
+
+
+{% block header %}
+JourVie
+<form action="" method="get">
+  <input name="query" value="{{ request.GET.query }}" type="text" placeholder="検索"/>
+  <button type="submit" ><i class="fas fa-search saerch"></i>検索</button>
+</form>
+{% endblock %}
+{% block contents %}
+<div>
+  ログイン中のユーザー:{{user}}
+</div>
+
+<div>
+  <div>
+    {% if video.thumbnail %}
+    <video class="video_path" poster="{{video.thumbnail.url }}"  controls >
+      <source src="{{video.video_path.url}}" type="video/mp4" />
+    </video>
+
+    {% else %}
+    {% endif %}
+</div>
+<div class="below_video">
+  <div>
+    {% if video.uploaded_by.icon %}
+    <img src="{{ video.uploaded_by.icon.url }}"   class="icon"/>
+    {% else %}
+    <img src="{{ video.thumbnail.url }}"   class="icon"/>
+    {% endif %}
+  </div>
+  {% comment %} <a href="{% url 'jour_vie_base:video_others' video.id %}"  class="video_others_link"> {% endcomment %}
+    <div>
+      <div>{{video.title}}</div>
+      <div class="below_video">
+        <div>{{video.uploaded_by}}・</div>
+        <div>{{video.view_count}}回視聴</div>
+        <div>&nbsp; {{video.uploaded_date|naturaltime}}</div>
+      </div>
+    </div>
+  {% comment %} </a> {% endcomment %}
+</div>
+    {% comment %} {% if get_message.sender|stringformat:"s"　== userlist.username|stringformat:"s" %} {% endcomment %}
+        {% comment %} classから引っ張ってきた情報同士を比較するときは|stringformat:"s"で文字列にしないといけないようですね、class固有のtypeがあるようだ {% endcomment %}
+</div>
+</div>
+{% endblock %}

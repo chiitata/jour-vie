@@ -1,0 +1,21 @@
+.thumbnail {
+  width: 360px;
+}
+
+.video_path {
+  width: 360px;
+}
+
+.icon {
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  margin-right: 10px;
+  margin-left: 10px;
+  border: solid;
+  border-width: 1.5px;
+}
+
+.below_video {
+  display: flex;
+}

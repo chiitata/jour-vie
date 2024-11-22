@@ -10,6 +10,7 @@
   border-radius: 50%;
   width: 30px;
   height: 30px;
+  margin-right: 10px;
   margin-left: 10px;
   border: solid;
   border-width: 1.5px;
@@ -17,4 +18,9 @@
 
 .below_video {
   display: flex;
+}
+
+.video_others_link {
+  text-decoration: none;
+  color: black;
 }

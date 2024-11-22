@@ -55,3 +55,16 @@ def home_view(request):
 
     return render(request, "jour_vie_base/home.html", params)
     # return render(request, "jour_vie_base/home.html")
+
+
+def video_others_view(request, video_id):
+    login_user = request.user
+
+    query = request.GET.get("query")
+    if query:
+        params = {"query": query}  # どうしたらいいかわからん
+        # return redirect("")
+
+    video = Video.objects.get(id=video_id)
+    params = {"user": login_user, "video": video}
+    return render(request, "jour_vie_base/video_others.html", params)

@@ -12,8 +12,8 @@
 {% block header %}
 JourVie
 <form action="" method="get">
-  <input name="query" value="{{ request.GET.query }}" type="text" />
-  <button type="submit">検索する</button>
+  <input name="query" value="{{ request.GET.query }}" type="text" placeholder="検索"　/>
+  <button type="submit" ><i class="fas fa-search saerch"></i>検索</button>
 </form>
 {% endblock %}
 {% block contents %}
@@ -41,14 +41,16 @@ JourVie
           <img src="{{ thumbnail.url }}"   class="icon"/>
           {% endif %}
         </div>
-        <div>
-          <div>{{title}}</div>
-          <div class="below_video">
-            <div>{{uploaded_by}}・</div>
-            <div> &nbsp;{{view_count}}回視聴</div>
-            <div>&nbsp; {{uploaded_date|naturaltime}}</div>
+        <a href="{% url 'jour_vie_base:video_others' video.id %}"  class="video_others_link">
+          <div>
+            <div>{{title}}</div>
+            <div class="below_video">
+              <div>{{uploaded_by}}・</div>
+              <div>{{view_count}}回視聴</div>
+              <div>&nbsp; {{uploaded_date|naturaltime}}</div>
+            </div>
           </div>
-        </div>
+        </a>
       </div>
           {% comment %} {% if get_message.sender|stringformat:"s"　== userlist.username|stringformat:"s" %} {% endcomment %}
               {% comment %} classから引っ張ってきた情報同士を比較するときは|stringformat:"s"で文字列にしないといけないようですね、class固有のtypeがあるようだ {% endcomment %}
