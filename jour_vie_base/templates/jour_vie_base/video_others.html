@@ -13,7 +13,7 @@
 JourVie
 <form action="" method="get">
   <input name="query" value="{{ request.GET.query }}" type="text" placeholder="検索"/>
-  <button type="submit" ><i class="fas fa-search saerch"></i>検索</button>
+  <button type="submit" >検索</button>
 </form>
 {% endblock %}
 {% block contents %}
@@ -54,6 +54,22 @@ JourVie
     {% comment %} {% if get_message.sender|stringformat:"s"　== userlist.username|stringformat:"s" %} {% endcomment %}
         {% comment %} classから引っ張ってきた情報同士を比較するときは|stringformat:"s"で文字列にしないといけないようですね、class固有のtypeがあるようだ {% endcomment %}
 </div>
+
+{% if video.tags  %}
+{% comment %} なんかallイルらしい {% endcomment %}
+
+<div class="below_video">
+  {% for tag in video.tags.all %}
+  <div>
+    &nbsp; #{{tag}}
+  </div>
+  {% endfor %}
+</div>
+
+
+
+{% endif %}
+
 
 
 <div>

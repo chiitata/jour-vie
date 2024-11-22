@@ -24,15 +24,17 @@ JourVie
 {% for  video,  thumbnail,  video_path,  uploaded_by,  title,  view_count,  uploaded_date  in videos %}
 
   <div class="one_video">
+      <a href="{% url 'jour_vie_base:video_others' video.id %}"  class="video_others_link">
       <div>
           {% if video.thumbnail %}
-          <video class="video_path" poster="{{thumbnail.url }}"  controls >
-            <source src="{{video_path.url}}" type="video/mp4" />
-          </video>
+
+            <img src="{{thumbnail.url}}" class="thumbnail" type="video/mp4" />
+
 
           {% else %}
           {% endif %}
       </div>
+    </a>
       <div class="below_video">
         <div>
           {% if uploaded_by.icon %}
@@ -41,7 +43,7 @@ JourVie
           <img src="{{ thumbnail.url }}"   class="icon"/>
           {% endif %}
         </div>
-        <a href="{% url 'jour_vie_base:video_others' video.id %}"  class="video_others_link">
+
           <div>
             <div>{{title}}</div>
             <div class="below_video">
@@ -50,7 +52,7 @@ JourVie
               <div>&nbsp; {{uploaded_date|naturaltime}}</div>
             </div>
           </div>
-        </a>
+
       </div>
           {% comment %} {% if get_message.sender|stringformat:"s"　== userlist.username|stringformat:"s" %} {% endcomment %}
               {% comment %} classから引っ張ってきた情報同士を比較するときは|stringformat:"s"で文字列にしないといけないようですね、class固有のtypeがあるようだ {% endcomment %}
