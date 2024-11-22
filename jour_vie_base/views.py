@@ -29,7 +29,10 @@ def home_view(request):
     )  # 取りあえず全部ビデオ持ってきます。
     if query:
         videos_found = Video.objects.filter(
-            Q(uploaded_by__icontains=query) | Q(email__icontains=query) | Q(title__icontains=query)
+            Q(uploaded_by__username__icontains=query)
+            | Q(uploaded_by__email__icontains=query)
+            | Q(title__icontains=query)
+            | Q(tags__tag_name__icontains=query)
         )
     # friends_found= CustomUser.objects.exclude(id=login_user.id)
 
@@ -39,13 +42,12 @@ def home_view(request):
         videos.append(
             [
                 video,
-                # video.thumbnail,
-                # video.video_path,
-                # video.title,
-                # video.uploaded_by.icon,
-                # video.uploaded_by,
-                # video.view_count,
-                # video.uploaded_date,
+                video.thumbnail,
+                video.video_path,
+                video.uploaded_by,
+                video.title,
+                video.view_count,
+                video.uploaded_date,
             ]
         )
 

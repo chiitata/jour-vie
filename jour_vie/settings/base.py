@@ -27,6 +27,8 @@ INSTALLED_APPS = [
     "jour_vie_base",
     # "accounts.apps.AccountsConfig",
     "accounts",
+    # 投稿日時を「何日前」みたいに表すために使うやつ
+    "django.contrib.humanize",
 ]
 
 AUTH_USER_MODEL = "accounts.CustomUser"
@@ -92,7 +94,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # Internationalization
 
-LANGUAGE_CODE = "en-us"
+LANGUAGE_CODE = "ja"
 
 TIME_ZONE = "UTC"
 
