@@ -1,0 +1,9 @@
+from django import forms
+
+from jour_vie_base.models import Video
+
+
+class VideoUploadForm(forms.ModelForm):
+    class Meta:
+        model = Video
+        fields = ["thumbnail", "video_path", "title", "detail_text", "tags"]
