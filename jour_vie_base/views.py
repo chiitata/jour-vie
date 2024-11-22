@@ -3,7 +3,7 @@ from django.db.models import Q  # ,Max, OuterRef, Subquery,  Value
 from django.shortcuts import render
 from django.views import generic
 
-from jour_vie_base.models import Video
+from jour_vie_base.models import Comment, Video
 
 # from django.contrib.auth.decorators import login_required
 # from django.db.models.functions import Coalesce
@@ -66,5 +66,16 @@ def video_others_view(request, video_id):
         # return redirect("")
 
     video = Video.objects.get(id=video_id)
-    params = {"user": login_user, "video": video}
+    comments_get = Comment.objects.filter(commented_on__id=video_id)
+    comments = []
+    for comment in comments_get:
+        comments.append(
+            [
+                comment.content,
+                comment.commented_by.username,
+                comment.commented_date,
+            ]
+        )
+
+    params = {"user": login_user, "video": video, "comments": comments}
     return render(request, "jour_vie_base/video_others.html", params)

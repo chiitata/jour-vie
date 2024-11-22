@@ -30,15 +30,15 @@ JourVie
 
     {% else %}
     {% endif %}
-</div>
-<div class="below_video">
-  <div>
-    {% if video.uploaded_by.icon %}
-    <img src="{{ video.uploaded_by.icon.url }}"   class="icon"/>
-    {% else %}
-    <img src="{{ video.thumbnail.url }}"   class="icon"/>
-    {% endif %}
   </div>
+  <div class="below_video">
+    <div>
+      {% if video.uploaded_by.icon %}
+      <img src="{{ video.uploaded_by.icon.url }}"   class="icon"/>
+      {% else %}
+      <img src="{{ video.thumbnail.url }}"   class="icon"/>
+      {% endif %}
+    </div>
   {% comment %} <a href="{% url 'jour_vie_base:video_others' video.id %}"  class="video_others_link"> {% endcomment %}
     <div>
       <div>{{video.title}}</div>
@@ -48,10 +48,23 @@ JourVie
         <div>&nbsp; {{video.uploaded_date|naturaltime}}</div>
       </div>
     </div>
+  </div>
   {% comment %} </a> {% endcomment %}
-</div>
+
     {% comment %} {% if get_message.sender|stringformat:"s"　== userlist.username|stringformat:"s" %} {% endcomment %}
         {% comment %} classから引っ張ってきた情報同士を比較するときは|stringformat:"s"で文字列にしないといけないようですね、class固有のtypeがあるようだ {% endcomment %}
 </div>
+
+
+<div>
+  {{video.detail_text}}
 </div>
+
+{% for content,  username,  commented_date in comments %}
+  <div>{{content}}</div>
+  <div>{{username}}</div>
+  <div>{{commented_date|naturaltime}}</div>
+{% endfor %}
+
+
 {% endblock %}

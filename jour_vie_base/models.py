@@ -34,7 +34,7 @@ class Follow(models.Model):
     followed = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name="followed")
 
     def __str__(self):
-        return self.following
+        return self.following.username
 
 
 class Like(models.Model):
@@ -46,7 +46,7 @@ class Like(models.Model):
     )
 
     def __str__(self):
-        return self.favorite_video
+        return self.people_who_like.username
 
 
 class Comment(models.Model):
@@ -58,4 +58,4 @@ class Comment(models.Model):
     commented_date = models.DateTimeField(default=timezone.now)
 
     def __str__(self):
-        return self.commented_by
+        return str(self.commented_on.title)
