@@ -24,13 +24,14 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "pipeline",
-
     "jour_vie_base",
-
-    "accounts"
+    # "accounts.apps.AccountsConfig",
+    "accounts",
+    # 投稿日時を「何日前」みたいに表すために使うやつ
+    "django.contrib.humanize",
 ]
 
-AUTH_USER_MODEL = 'accounts.CustomUser'
+AUTH_USER_MODEL = "accounts.CustomUser"
 
 MIDDLEWARE = [
     # "jour_vie.middleware.HealthCheckMiddleware",  # required for ALB health check
@@ -93,7 +94,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # Internationalization
 
-LANGUAGE_CODE = "en-us"
+LANGUAGE_CODE = "ja"
 
 TIME_ZONE = "UTC"
 
