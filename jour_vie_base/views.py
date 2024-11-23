@@ -58,20 +58,27 @@ def home_view(request):
 
 def video_others_view(request, video_id):
     login_user = request.user
-
     query = request.GET.get("query")
     if query:
-        params = {"query": query}  # どうしたらいいかわからん
+        params = {"query": query}  # どうしたらいいかわからん検索
         # return redirect("")
 
     video = Video.objects.get(id=video_id)
-    comments_get = Comment.objects.filter(commented_on__id=video_id)
+
+    # 視聴回数
+    # 未視聴なら回数増やす
+    if not request.session.get(f"viewed_video_{video_id}", False):
+        video.view_count += 1  # 視聴回数を増やす
+        video.save()
+        # セッションにtrueで視聴済み
+        request.session[f"viewed_video_{video_id}"] = True
+    comments_get = Comment.objects.filter(commented_on__id=video_id).order_by("-commented_date")
     comments = []
     for comment in comments_get:
         comments.append(
             [
                 comment.content,
-                comment.commented_by.username,
+                comment.commented_by,
                 comment.commented_date,
             ]
         )

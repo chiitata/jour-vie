@@ -12,6 +12,7 @@
 {% block header %}
 JourVie
 <form action="" method="get">
+  {% csrf_token %}
   <input name="query" value="{{ request.GET.query }}" type="text" placeholder="検索"　/>
   <button type="submit" ><i class="fas fa-search saerch"></i>検索</button>
 </form>
