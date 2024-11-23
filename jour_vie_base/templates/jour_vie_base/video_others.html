@@ -58,6 +58,23 @@ JourVie
     <img src="{{ video.thumbnail.url }}"   class="icon"/>
     {% endif %}
     <div>{{video.uploaded_by}}</div>
+
+    {% comment %} {% if user not video.uploaded_by %}
+        #追加
+       {% if request.user in object.like.all %}
+       <a href="{% url 'like-detail' object.pk %}" class="like-btn add-color" tabindex="-1" role="button" aria-disabled="true"><i class="fas fa-heart"></i></a>{{object.like.count}}
+       {% else %}
+       <a href="{% url 'like-detail' object.pk %}" class="like-btn" tabindex="-1" role="button" aria-disabled="true"><i class="far fa-heart"></i></a>{{object.like.count}}
+       {% endif %}
+    {% if request.user in item.like.all %}
+    <a href="{% url 'like-home' item.pk %}" class="like-btn add-color" tabindex="-1" role="button" aria-disabled="true"><i class="fas fa-heart"></i></a>{{item.like.count}}
+    {% else %}
+    <a href="{% url 'like-home' item.pk %}" class="like-btn" tabindex="-1" role="button" aria-disabled="true"><i class="far fa-heart"></i></a>{{item.like.count}}
+    {% endif %}
+
+    {% endif %} {% endcomment %}
+
+
   </div>
   <div style="margin-bottom: 20px;">
     {{video.detail_text}}

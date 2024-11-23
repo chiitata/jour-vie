@@ -29,3 +29,7 @@
 .one_video {
   width: 360px;
 }
+
+.display_flex {
+  display: flex;
+}

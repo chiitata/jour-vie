@@ -22,7 +22,7 @@ class IndexView(generic.TemplateView):
     template_name = "index.html"
 
 
-def home_view(request):
+def home_view(request):  # 全くクエリ最適化など考えていない
     login_user = request.user
 
     query = request.GET.get("query")
@@ -30,13 +30,19 @@ def home_view(request):
     videos_found = Video.objects.all().order_by(
         "-uploaded_date"
     )  # 取りあえず全部ビデオ持ってきます。
+
     if query:
         videos_found = Video.objects.filter(
             Q(uploaded_by__username__icontains=query)
             | Q(title__icontains=query)
             | Q(tags__tag_name__icontains=query)
         ).order_by("-uploaded_date")
-    # friends_found= CustomUser.objects.exclude(id=login_user.id)
+
+    if (
+        request.method == "POST"
+        and request.POST.get("order_by_view_count") == "order_by_view_count"
+    ):
+        videos_found = videos_found.order_by("-view_count")
 
     videos = []
 
@@ -59,7 +65,7 @@ def home_view(request):
     # return render(request, "jour_vie_base/home.html")
 
 
-def video_others_view(request, video_id):
+def video_others_view(request, video_id):  # 全くクエリ最適化など考えていない
     login_user = request.user
     query = request.GET.get("query")
     if query:
@@ -75,6 +81,7 @@ def video_others_view(request, video_id):
         video.save()
         # セッションにtrueで視聴済み
         request.session[f"viewed_video_{video_id}"] = True
+
     comments_get = Comment.objects.filter(commented_on__id=video_id).order_by("-commented_date")
     comments = []
     for comment in comments_get:

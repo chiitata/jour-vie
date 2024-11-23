@@ -11,11 +11,18 @@
 
 {% block header %}
 JourVie
-<form action="" method="get">
-  {% csrf_token %}
-  <input name="query" value="{{ request.GET.query }}" type="text" placeholder="検索"　/>
-  <button type="submit" ><i class="fas fa-search saerch"></i>検索</button>
-</form>
+<div class="display_flex">
+  <form action="" method="get">
+    {% csrf_token %}
+    <input name="query" value="{{ request.GET.query }}" type="search" placeholder="検索"/>
+    <button type="submit" >検索</button>
+  </form>
+  <form action="" method="POST">
+    {% csrf_token %}
+    <button name="order_by_view_count" type="submit" value="order_by_view_count">視聴回数順</button>
+  </form>
+</div>
+
 {% endblock %}
 {% block contents %}
 <div>
