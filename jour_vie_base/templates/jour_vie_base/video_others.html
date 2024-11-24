@@ -11,10 +11,9 @@
 
 {% block header %}
 JourVie
-<form action="" method="get">
+<form action="{% url 'jour_vie_base:home'%}" method="get">
   {% csrf_token %}
   <input name="query" value="{{ request.GET.query }}" type="text" placeholder="検索"/>
-
   <button type="submit" >検索</button>
 </form>
 {% endblock %}
@@ -51,6 +50,21 @@ JourVie
   {% endfor %}
   </div>
   {% endif %}
+  {% comment %} ここにいいね機能 {% endcomment %}
+
+  {% if like_state %}
+  <form action="" method="POST">
+    {% csrf_token %}
+    <button name="like_cancel" type="submit" value="like_cancel">💛</button>
+  </form>
+  {% else %}
+  <form action="" method="POST">
+    {% csrf_token %}
+    <button name="like" type="submit" value="like">♡</button>
+  </form>
+  {% endif %}
+
+
   <div class="below_video">
     {% if video.uploaded_by.icon %}
     <img src="{{ video.uploaded_by.icon.url }}"   class="icon"/>
@@ -58,21 +72,22 @@ JourVie
     <img src="{{ video.thumbnail.url }}"   class="icon"/>
     {% endif %}
     <div>{{video.uploaded_by}}</div>
-
-    {% comment %} {% if user not video.uploaded_by %}
-        #追加
-       {% if request.user in object.like.all %}
-       <a href="{% url 'like-detail' object.pk %}" class="like-btn add-color" tabindex="-1" role="button" aria-disabled="true"><i class="fas fa-heart"></i></a>{{object.like.count}}
-       {% else %}
-       <a href="{% url 'like-detail' object.pk %}" class="like-btn" tabindex="-1" role="button" aria-disabled="true"><i class="far fa-heart"></i></a>{{object.like.count}}
-       {% endif %}
-    {% if request.user in item.like.all %}
-    <a href="{% url 'like-home' item.pk %}" class="like-btn add-color" tabindex="-1" role="button" aria-disabled="true"><i class="fas fa-heart"></i></a>{{item.like.count}}
+{% comment %} ここからフォロー機能 {% endcomment %}
+    {% if video.uploaded_by != user %}
+    {% if follow_state %}
+    <form action="" method="POST">
+      {% csrf_token %}
+      <button name="follow_cancel" type="submit" value="follow_cancel">フォロー中</button>
+    </form>
     {% else %}
-    <a href="{% url 'like-home' item.pk %}" class="like-btn" tabindex="-1" role="button" aria-disabled="true"><i class="far fa-heart"></i></a>{{item.like.count}}
+    <form action="" method="POST">
+      {% csrf_token %}
+      <button name="follow" type="submit" value="follow">フォローする</button>
+    </form>
+    {% endif %}
     {% endif %}
 
-    {% endif %} {% endcomment %}
+
 
 
   </div>
@@ -80,9 +95,6 @@ JourVie
     {{video.detail_text}}
   </div>
 </div>
-
-
-
 
 
 
