@@ -169,3 +169,7 @@ PIPELINE = {
     },
     "JAVASCRIPT": {},
 }
+
+
+# session　視聴回数を受け取らない時間みたいなものらしい、うまく使えないby yuto0oこれは1時間
+# SESSION_COOKIE_AGE = 3600

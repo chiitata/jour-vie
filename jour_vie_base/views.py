@@ -37,12 +37,14 @@ def home_view(request):  # 全くクエリ最適化など考えていない
             Q(uploaded_by__username__icontains=query) | Q(title__icontains=query)
         ).order_by("-uploaded_date")
     if tag_query:
-        videos_found = Video.objects.filter(tags__tag_name__icontains=tag_query).order_by(
+        videos_found = videos_found.filter(tags__tag_name__icontains=tag_query).order_by(
             "-uploaded_date"
         )
-
+    order_by_view_count_state = False
     if "order_by_view_count" in request.GET:
-        videos_found = videos_found.order_by("-view_count")
+        order_by_view_count_state = not order_by_view_count_state
+    if order_by_view_count_state:
+        videos_found = videos_found.order_by("-view_count")  # ボタンポチポチで変えたかったけど挫折
 
     videos = []
 
@@ -59,7 +61,11 @@ def home_view(request):  # 全くクエリ最適化など考えていない
             ]
         )
 
-    params = {"videos": videos, "user": login_user}
+    params = {
+        "videos": videos,
+        "user": login_user,
+        "order_by_view_count_state": order_by_view_count_state,
+    }
 
     return render(request, "jour_vie_base/home.html", params)
     # return render(request, "jour_vie_base/home.html")
