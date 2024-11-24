@@ -10,7 +10,8 @@
 
 
 {% block header %}
-JourVie
+<a href="{% url 'jour_vie_base:home'%}" class="app_name">JourVie</a>
+
 <form action="{% url 'jour_vie_base:home'%}" method="get">
   {% csrf_token %}
   <input name="query" value="{{ request.GET.query }}" type="text" placeholder="検索"/>
