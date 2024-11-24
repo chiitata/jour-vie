@@ -6,14 +6,15 @@
           type="text/css"
           href='{% static "jour_vie_base/css/video_others.css" %}' />
 {% endblock extra_style %}
-{% block title %}home{% endblock %}
+{% block title %}video_others{% endblock %}
 
 
 {% block header %}
 JourVie
-<form action="" method="get">
+<form action="{% url 'jour_vie_base:home'%}" method="get">
+  {% csrf_token %}
   <input name="query" value="{{ request.GET.query }}" type="text" placeholder="検索"/>
-  <button type="submit" ><i class="fas fa-search saerch"></i>検索</button>
+  <button type="submit" >検索</button>
 </form>
 {% endblock %}
 {% block contents %}
@@ -21,50 +22,98 @@ JourVie
   ログイン中のユーザー:{{user}}
 </div>
 
-<div>
+<div class="from_video_to_detail_text">{% comment %} ビデオの表示から動画の詳細までをこのdivに入れます {% endcomment %}
   <div>
     {% if video.thumbnail %}
     <video class="video_path" poster="{{video.thumbnail.url }}"  controls >
       <source src="{{video.video_path.url}}" type="video/mp4" />
     </video>
-
     {% else %}
     {% endif %}
-  </div>
+  </div>{% comment %} ここまで動画を表示させました {% endcomment %}
+  {% comment %} ここからbelow_videoでdisplay-flexかけていきます {% endcomment %}
   <div class="below_video">
-    <div>
-      {% if video.uploaded_by.icon %}
-      <img src="{{ video.uploaded_by.icon.url }}"   class="icon"/>
-      {% else %}
-      <img src="{{ video.thumbnail.url }}"   class="icon"/>
-      {% endif %}
-    </div>
-  {% comment %} <a href="{% url 'jour_vie_base:video_others' video.id %}"  class="video_others_link"> {% endcomment %}
     <div>
       <div>{{video.title}}</div>
       <div class="below_video">
-        <div>{{video.uploaded_by}}・</div>
         <div>{{video.view_count}}回視聴</div>
         <div>&nbsp; {{video.uploaded_date|naturaltime}}</div>
       </div>
     </div>
+  </div>{% comment %}   ここでおわりbelow_videoでdisplay-flex {% endcomment %}
+  {% if video.tags  %}{% comment %} ここからタグです {% endcomment %}
+  <div class="below_video">{% comment %} なんかallいるらしいmany to many には {% endcomment %}
+  {% for tag in video.tags.all %}
+    <div>
+      &nbsp; #{{tag}}
+    </div>
+  {% endfor %}
   </div>
-  {% comment %} </a> {% endcomment %}
+  {% endif %}
+  {% comment %} ここにいいね機能 {% endcomment %}
 
-    {% comment %} {% if get_message.sender|stringformat:"s"　== userlist.username|stringformat:"s" %} {% endcomment %}
-        {% comment %} classから引っ張ってきた情報同士を比較するときは|stringformat:"s"で文字列にしないといけないようですね、class固有のtypeがあるようだ {% endcomment %}
+  {% if like_state %}
+  <form action="" method="POST">
+    {% csrf_token %}
+    <button name="like_cancel" type="submit" value="like_cancel">💛</button>
+  </form>
+  {% else %}
+  <form action="" method="POST">
+    {% csrf_token %}
+    <button name="like" type="submit" value="like">♡</button>
+  </form>
+  {% endif %}
+
+
+  <div class="below_video">
+    {% if video.uploaded_by.icon %}
+    <img src="{{ video.uploaded_by.icon.url }}"   class="icon"/>
+    {% else %}
+    <img src="{{ video.thumbnail.url }}"   class="icon"/>
+    {% endif %}
+    <div>{{video.uploaded_by}}</div>
+{% comment %} ここからフォロー機能 {% endcomment %}
+    {% if video.uploaded_by != user %}
+    {% if follow_state %}
+    <form action="" method="POST">
+      {% csrf_token %}
+      <button name="follow_cancel" type="submit" value="follow_cancel">フォロー中</button>
+    </form>
+    {% else %}
+    <form action="" method="POST">
+      {% csrf_token %}
+      <button name="follow" type="submit" value="follow">フォローする</button>
+    </form>
+    {% endif %}
+    {% endif %}
+
+
+
+
+  </div>
+  <div style="margin-bottom: 20px;">
+    {{video.detail_text}}
+  </div>
 </div>
 
 
-<div>
-  {{video.detail_text}}
-</div>
 
-{% for content,  username,  commented_date in comments %}
-  <div>{{content}}</div>
-  <div>{{username}}</div>
-  <div>{{commented_date|naturaltime}}</div>
+{% comment %} ここからコメントになります {% endcomment %}
+{% for content,  user, commented_date in comments %}
+<div class="container">
+  <div class="below_video">
+    {% if user.icon %}
+    <img src="{{ user.icon.url }}"   class="icon"/>
+    {% endif %}
+    <div>{{user.username}}</div>
+    <div>&nbsp;&nbsp;{{content}}</div>
+  </div>
+  <div>&nbsp;{{commented_date|naturaltime}}</div>
+</div>
 {% endfor %}
 
 
 {% endblock %}
+
+{% comment %} {% if get_message.sender|stringformat:"s"　== userlist.username|stringformat:"s" %} {% endcomment %}
+{% comment %} classから引っ張ってきた情報同士を比較するときは|stringformat:"s"で文字列にしないといけないようですね、class固有のtypeがあるようだ {% endcomment %}

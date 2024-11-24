@@ -6,7 +6,7 @@ from django.views import generic
 from django.views.generic.edit import CreateView
 
 from jour_vie_base.forms import VideoUploadForm
-from jour_vie_base.models import Comment, Video
+from jour_vie_base.models import Comment, Follow, Like, Video
 
 # from django.contrib.auth.decorators import login_required
 # from django.db.models.functions import Coalesce
@@ -22,7 +22,7 @@ class IndexView(generic.TemplateView):
     template_name = "index.html"
 
 
-def home_view(request):
+def home_view(request):  # 全くクエリ最適化など考えていない
     login_user = request.user
 
     query = request.GET.get("query")
@@ -30,13 +30,16 @@ def home_view(request):
     videos_found = Video.objects.all().order_by(
         "-uploaded_date"
     )  # 取りあえず全部ビデオ持ってきます。
+
     if query:
         videos_found = Video.objects.filter(
             Q(uploaded_by__username__icontains=query)
             | Q(title__icontains=query)
             | Q(tags__tag_name__icontains=query)
         ).order_by("-uploaded_date")
-    # friends_found= CustomUser.objects.exclude(id=login_user.id)
+
+    if "order_by_view_count" in request.GET:
+        videos_found = videos_found.order_by("-view_count")
 
     videos = []
 
@@ -59,27 +62,61 @@ def home_view(request):
     # return render(request, "jour_vie_base/home.html")
 
 
-def video_others_view(request, video_id):
+def video_others_view(request, video_id):  # 全くクエリ最適化など考えていない
     login_user = request.user
-
-    query = request.GET.get("query")
-    if query:
-        params = {"query": query}  # どうしたらいいかわからん
-        # return redirect("")
-
     video = Video.objects.get(id=video_id)
-    comments_get = Comment.objects.filter(commented_on__id=video_id)
+
+    # 視聴回数
+    # 未視聴なら回数増やす
+    if not request.session.get(f"viewed_video_{video_id}", False):
+        video.view_count += 1  # 視聴回数を増やす
+        video.save()
+        # セッションにtrueで視聴済み
+        request.session[f"viewed_video_{video_id}"] = True
+
+    # いいね機能
+    like = Like.objects.filter(people_who_like=request.user, favorite_video=video)
+    if request.method == "POST" and request.POST.get("like") == "like":
+        new_like = Like(people_who_like=request.user, favorite_video=video)
+        new_like.save()  # いいね
+
+    if request.method == "POST" and request.POST.get("like_cancel") == "like_cancel":
+        like.delete()  # いいね解除
+
+    like_state = False  # もともとfalseを設定しといてすでにいいねしてたらtrueに変更する感じ
+    if like.exists():
+        like_state = True
+
+    # フォロー機能
+    follow = Follow.objects.filter(following=request.user, followed=video.uploaded_by)
+    if request.method == "POST" and request.POST.get("follow") == "follow":
+        new_follow = Follow(following=request.user, followed=video.uploaded_by)
+        new_follow.save()  # フォローする
+
+    if request.method == "POST" and request.POST.get("follow_cancel") == "follow_cancel":
+        follow.delete()  # フォロー解除
+
+    follow_state = False  # もともとfalseを設定しといてすでにfollowしてたらtrueに変更する感じ
+    if follow.exists():
+        follow_state = True
+    comments_get = Comment.objects.filter(commented_on__id=video_id).order_by("-commented_date")
     comments = []
     for comment in comments_get:
         comments.append(
             [
                 comment.content,
-                comment.commented_by.username,
+                comment.commented_by,
                 comment.commented_date,
             ]
         )
 
-    params = {"user": login_user, "video": video, "comments": comments}
+    params = {
+        "user": login_user,
+        "video": video,
+        "comments": comments,
+        "like_state": like_state,
+        "follow_state": follow_state,
+    }
     return render(request, "jour_vie_base/video_others.html", params)
 
 

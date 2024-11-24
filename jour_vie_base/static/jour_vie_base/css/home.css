@@ -23,4 +23,13 @@
 .video_others_link {
   text-decoration: none;
   color: black;
+  width: 300px;
+}
+
+.one_video {
+  width: 360px;
+}
+
+.display_flex {
+  display: flex;
 }

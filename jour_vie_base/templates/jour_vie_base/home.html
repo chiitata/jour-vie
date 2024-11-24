@@ -11,10 +11,18 @@
 
 {% block header %}
 JourVie
-<form action="" method="get">
-  <input name="query" value="{{ request.GET.query }}" type="text" placeholder="検索"　/>
-  <button type="submit" ><i class="fas fa-search saerch"></i>検索</button>
-</form>
+<div class="display_flex">
+  <form action="" method="get">
+    {% csrf_token %}
+    <input name="query" value="{{ request.GET.query }}" type="search" placeholder="検索"/>
+    <button type="submit" >検索</button>
+  </form>
+  <form action="" method="GET">
+    {% csrf_token %}
+    <button name="order_by_view_count" type="submit" value="order_by_view_count">視聴回数順</button>
+  </form>
+</div>
+
 {% endblock %}
 {% block contents %}
 <div>
@@ -24,15 +32,17 @@ JourVie
 {% for  video,  thumbnail,  video_path,  uploaded_by,  title,  view_count,  uploaded_date  in videos %}
 
   <div class="one_video">
+      <a href="{% url 'jour_vie_base:video_others' video.id %}"  class="video_others_link">
       <div>
           {% if video.thumbnail %}
-          <video class="video_path" poster="{{thumbnail.url }}"  controls >
-            <source src="{{video_path.url}}" type="video/mp4" />
-          </video>
+
+            <img src="{{thumbnail.url}}" class="thumbnail" type="video/mp4" />
+
 
           {% else %}
           {% endif %}
       </div>
+    </a>
       <div class="below_video">
         <div>
           {% if uploaded_by.icon %}
@@ -41,7 +51,7 @@ JourVie
           <img src="{{ thumbnail.url }}"   class="icon"/>
           {% endif %}
         </div>
-        <a href="{% url 'jour_vie_base:video_others' video.id %}"  class="video_others_link">
+
           <div>
             <div>{{title}}</div>
             <div class="below_video">
@@ -50,7 +60,7 @@ JourVie
               <div>&nbsp; {{uploaded_date|naturaltime}}</div>
             </div>
           </div>
-        </a>
+
       </div>
           {% comment %} {% if get_message.sender|stringformat:"s"　== userlist.username|stringformat:"s" %} {% endcomment %}
               {% comment %} classから引っ張ってきた情報同士を比較するときは|stringformat:"s"で文字列にしないといけないようですね、class固有のtypeがあるようだ {% endcomment %}
