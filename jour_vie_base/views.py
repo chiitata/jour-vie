@@ -26,17 +26,20 @@ def home_view(request):  # 全くクエリ最適化など考えていない
     login_user = request.user
 
     query = request.GET.get("query")
+    tag_query = request.GET.get("tag_query")
 
     videos_found = Video.objects.all().order_by(
         "-uploaded_date"
     )  # 取りあえず全部ビデオ持ってきます。
 
     if query:
-        videos_found = Video.objects.filter(
-            Q(uploaded_by__username__icontains=query)
-            | Q(title__icontains=query)
-            | Q(tags__tag_name__icontains=query)
+        videos_found = videos_found.filter(
+            Q(uploaded_by__username__icontains=query) | Q(title__icontains=query)
         ).order_by("-uploaded_date")
+    if tag_query:
+        videos_found = Video.objects.filter(tags__tag_name__icontains=tag_query).order_by(
+            "-uploaded_date"
+        )
 
     if "order_by_view_count" in request.GET:
         videos_found = videos_found.order_by("-view_count")

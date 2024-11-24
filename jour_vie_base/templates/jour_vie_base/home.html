@@ -17,6 +17,11 @@ JourVie
     <input name="query" value="{{ request.GET.query }}" type="search" placeholder="検索"/>
     <button type="submit" >検索</button>
   </form>
+  <form action="" method="get">
+    {% csrf_token %}
+    <input name="tag_query" value="{{ request.GET.tag_query }}" type="search" placeholder="タグ検索"/>
+    <button type="submit" >タグ検索</button>
+  </form>
   <form action="" method="GET">
     {% csrf_token %}
     <button name="order_by_view_count" type="submit" value="order_by_view_count">視聴回数順</button>
@@ -34,7 +39,7 @@ JourVie
   <div class="one_video">
       <a href="{% url 'jour_vie_base:video_others' video.id %}"  class="video_others_link">
       <div>
-          {% if video.thumbnail %}
+          {% if thumbnail %}
 
             <img src="{{thumbnail.url}}" class="thumbnail" type="video/mp4" />
 
