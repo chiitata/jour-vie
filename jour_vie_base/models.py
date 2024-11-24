@@ -17,7 +17,7 @@ class Video(models.Model):
     video_path = models.FileField()
     title = models.CharField(max_length=255)
     thumbnail = models.ImageField()
-    view_count = models.IntegerField()
+    view_count = models.IntegerField(default=0)
     uploaded_date = models.DateTimeField(default=timezone.now)
     detail_text = models.TextField()
     uploaded_by = models.ForeignKey(CustomUser, on_delete=models.CASCADE)

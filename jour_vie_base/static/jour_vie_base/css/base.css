@@ -1,3 +1,7 @@
+html {
+  font-family: "Noto Sans JP", sans-serif;
+}
+
 .base_header {
   background-color: #0b5;
   height: 8vh;

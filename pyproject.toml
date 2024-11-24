@@ -41,7 +41,7 @@ target-version = "py310"
 
 [tool.ruff.lint]
 exclude = ["**/migrations/*"]
-ignore = ["RUF012", "SIM105", "UP038"]
+ignore = ["ISC001", "RUF012", "SIM105", "UP038"]
 select = [
   "A",
   "B",
