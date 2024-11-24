@@ -101,7 +101,11 @@
   </div>
 </div>
 
-
+<form action="" method="POST" >
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">コメント投稿</button>
+</form>
 
 {% comment %} ここからコメントになります {% endcomment %}
 {% for content,  user, commented_date in comments %}
