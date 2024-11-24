@@ -83,7 +83,7 @@ def video_others_view(request, video_id):  # 全くクエリ最適化など考�
     if request.method == "POST" and request.POST.get("like_cancel") == "like_cancel":
         like.delete()  # いいね解除
 
-    like_state = False  # もともとfalseを設定しといてすでにいいねしてたらtrueに変更する感じ
+    like_state = False  # もともとfalseを設定しといて、すでにいいねしてたらtrueに変更する感じ
     if like.exists():
         like_state = True
 

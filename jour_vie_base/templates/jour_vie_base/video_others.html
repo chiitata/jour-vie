@@ -45,8 +45,12 @@ JourVie
   <div class="below_video">{% comment %} なんかallいるらしいmany to many には {% endcomment %}
   {% for tag in video.tags.all %}
     <div>
-      &nbsp; #{{tag}}
+      <form action="{% url 'jour_vie_base:home'%}" method="GET" id= "tag_query">
+        {% csrf_token %}
+        <button name="query" type="submit" value="{{tag.tag_name}}" id="tag_button"  >&nbsp; #{{tag}}</button>
+      </form>
     </div>
+
   {% endfor %}
   </div>
   {% endif %}
