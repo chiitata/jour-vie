@@ -104,7 +104,7 @@
 <form action="" method="POST" >
   {% csrf_token %}
   {{ form.as_p }}
-  <button type="submit">コメント投稿</button>
+  <button type="submit" name="comment_upload"  value="comment_upload">コメント投稿</button>
 </form>
 
 {% comment %} ここからコメントになります {% endcomment %}

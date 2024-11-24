@@ -111,7 +111,7 @@ def video_others_view(request, video_id):  # 全くクエリ最適化など考�
 
     # コメント投稿
     form = CommentUploadForm()
-    if request.method == "POST":
+    if request.method == "POST" and request.POST.get("comment_upload") == "comment_upload":
         return handle_comment_upload(request, login_user, video, video_id)
 
     comments_get = Comment.objects.filter(commented_on__id=video_id).order_by("-commented_date")
