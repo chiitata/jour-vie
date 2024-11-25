@@ -41,11 +41,14 @@ def home_view(request):  # 全くクエリ最適化など考えていない
             "-uploaded_date"
         )
     order_by_view_count_state = False
+
     if "order_by_view_count" in request.GET:
         order_by_view_count_state = not order_by_view_count_state
+
     if order_by_view_count_state:
         videos_found = videos_found.order_by("-view_count")  # ボタンポチポチで変えたかったけど挫折
 
+    print(order_by_view_count_state)
     videos = []
 
     for video in videos_found:
