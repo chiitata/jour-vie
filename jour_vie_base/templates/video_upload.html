@@ -11,6 +11,27 @@
   {{ form.as_p }}
   <button type="submit">Upload</button>
 </form>
+<h1>Register a New Tag</h1>
+
+<form method="post">
+  {% csrf_token %}
+  <div>
+    <label for="id_tag_name">Tag Name:</label>
+    <input type="text" name="tag_name" id="id_tag_name" required>
+  </div>
+
+  <button type="submit">Register Tag</button>
+</form>
+
+{% if tags %}
+<h2>Existing Tags</h2>
+<ul>
+  {% for tag in tags %}
+  <li>{{ tag.tag_name }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+
 {% endblock %}
 
 {% block footer %}

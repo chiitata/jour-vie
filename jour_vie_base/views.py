@@ -1,9 +1,7 @@
 # from accounts.models import CustomUser
 from django.db.models import Q  # ,Max, OuterRef, Subquery,  Value
 from django.shortcuts import redirect, render
-from django.urls import reverse_lazy
 from django.views import generic
-from django.views.generic.edit import CreateView
 
 from jour_vie_base.forms import VideoUploadForm
 from jour_vie_base.models import Comment, Follow, Like, Video
@@ -118,12 +116,6 @@ def video_others_view(request, video_id):  # 全くクエリ最適化など考�
         "follow_state": follow_state,
     }
     return render(request, "jour_vie_base/video_others.html", params)
-
-
-class VideoUploadView(CreateView):
-    template_name = "video_upload.html"
-    form_class = VideoUploadForm
-    success_url = reverse_lazy("home")  # アップロード後にリダイレクトするURL
 
 
 def upload_video_view(request):
