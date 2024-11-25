@@ -10,7 +10,8 @@
 
 
 {% block header %}
-JourVie
+<a href="{% url 'jour_vie_base:home'%}" class="app_name">JourVie</a>
+
 <form action="{% url 'jour_vie_base:home'%}" method="get">
   {% csrf_token %}
   <input name="query" value="{{ request.GET.query }}" type="text" placeholder="検索"/>
@@ -45,8 +46,12 @@ JourVie
   <div class="below_video">{% comment %} なんかallいるらしいmany to many には {% endcomment %}
   {% for tag in video.tags.all %}
     <div>
-      &nbsp; #{{tag}}
+      <form action="{% url 'jour_vie_base:home'%}" method="GET" id= "tag_query">
+        {% csrf_token %}
+        <button name="tag_query" type="submit" value="{{tag.tag_name}}" id="tag_button"  >&nbsp; #{{tag}}</button>
+      </form>
     </div>
+
   {% endfor %}
   </div>
   {% endif %}
@@ -96,7 +101,11 @@ JourVie
   </div>
 </div>
 
-
+<form action="" method="POST" >
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" name="comment_upload"  value="comment_upload">コメント投稿</button>
+</form>
 
 {% comment %} ここからコメントになります {% endcomment %}
 {% for content,  user, commented_date in comments %}

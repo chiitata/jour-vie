@@ -3,7 +3,7 @@ from django.db.models import Q  # ,Max, OuterRef, Subquery,  Value
 from django.shortcuts import redirect, render
 from django.views import generic
 
-from jour_vie_base.forms import VideoUploadForm
+from jour_vie_base.forms import CommentUploadForm, VideoUploadForm
 from jour_vie_base.models import Comment, Follow, Like, Video
 
 # from django.contrib.auth.decorators import login_required
@@ -24,21 +24,29 @@ def home_view(request):  # 全くクエリ最適化など考えていない
     login_user = request.user
 
     query = request.GET.get("query")
+    tag_query = request.GET.get("tag_query")
 
     videos_found = Video.objects.all().order_by(
         "-uploaded_date"
     )  # 取りあえず全部ビデオ持ってきます。
 
     if query:
-        videos_found = Video.objects.filter(
-            Q(uploaded_by__username__icontains=query)
-            | Q(title__icontains=query)
-            | Q(tags__tag_name__icontains=query)
+        videos_found = videos_found.filter(
+            Q(uploaded_by__username__icontains=query) | Q(title__icontains=query)
         ).order_by("-uploaded_date")
+    if tag_query:
+        videos_found = videos_found.filter(tags__tag_name__icontains=tag_query).order_by(
+            "-uploaded_date"
+        )
+    order_by_view_count_state = False
 
     if "order_by_view_count" in request.GET:
-        videos_found = videos_found.order_by("-view_count")
+        order_by_view_count_state = not order_by_view_count_state
 
+    if order_by_view_count_state:
+        videos_found = videos_found.order_by("-view_count")  # ボタンポチポチで変えたかったけど挫折
+
+    print(order_by_view_count_state)
     videos = []
 
     for video in videos_found:
@@ -54,7 +62,11 @@ def home_view(request):  # 全くクエリ最適化など考えていない
             ]
         )
 
-    params = {"videos": videos, "user": login_user}
+    params = {
+        "videos": videos,
+        "user": login_user,
+        "order_by_view_count_state": order_by_view_count_state,
+    }
 
     return render(request, "jour_vie_base/home.html", params)
     # return render(request, "jour_vie_base/home.html")
@@ -73,22 +85,22 @@ def video_others_view(request, video_id):  # 全くクエリ最適化など考�
         request.session[f"viewed_video_{video_id}"] = True
 
     # いいね機能
-    like = Like.objects.filter(people_who_like=request.user, favorite_video=video)
+    like = Like.objects.filter(people_who_like=login_user, favorite_video=video)
     if request.method == "POST" and request.POST.get("like") == "like":
-        new_like = Like(people_who_like=request.user, favorite_video=video)
+        new_like = Like(people_who_like=login_user, favorite_video=video)
         new_like.save()  # いいね
 
     if request.method == "POST" and request.POST.get("like_cancel") == "like_cancel":
         like.delete()  # いいね解除
 
-    like_state = False  # もともとfalseを設定しといてすでにいいねしてたらtrueに変更する感じ
+    like_state = False  # もともとfalseを設定しといて、すでにいいねしてたらtrueに変更する感じ
     if like.exists():
         like_state = True
 
     # フォロー機能
-    follow = Follow.objects.filter(following=request.user, followed=video.uploaded_by)
+    follow = Follow.objects.filter(following=login_user, followed=video.uploaded_by)
     if request.method == "POST" and request.POST.get("follow") == "follow":
-        new_follow = Follow(following=request.user, followed=video.uploaded_by)
+        new_follow = Follow(following=login_user, followed=video.uploaded_by)
         new_follow.save()  # フォローする
 
     if request.method == "POST" and request.POST.get("follow_cancel") == "follow_cancel":
@@ -97,6 +109,12 @@ def video_others_view(request, video_id):  # 全くクエリ最適化など考�
     follow_state = False  # もともとfalseを設定しといてすでにfollowしてたらtrueに変更する感じ
     if follow.exists():
         follow_state = True
+
+    # コメント投稿
+    form = CommentUploadForm()
+    if request.method == "POST" and request.POST.get("comment_upload") == "comment_upload":
+        return handle_comment_upload(request, login_user, video, video_id)
+
     comments_get = Comment.objects.filter(commented_on__id=video_id).order_by("-commented_date")
     comments = []
     for comment in comments_get:
@@ -114,8 +132,18 @@ def video_others_view(request, video_id):  # 全くクエリ最適化など考�
         "comments": comments,
         "like_state": like_state,
         "follow_state": follow_state,
+        "form": form,
     }
     return render(request, "jour_vie_base/video_others.html", params)
+
+
+def handle_comment_upload(request, login_user, video, video_id):
+    new_comment = Comment(commented_by=login_user, commented_on=video)
+    form = CommentUploadForm(request.POST, instance=new_comment)
+    if form.is_valid():
+        form.save()
+        return redirect("jour_vie_base:video_others", video_id)
+    return form
 
 
 def upload_video_view(request):
