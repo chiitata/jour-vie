@@ -24,3 +24,8 @@
   border: solid;
   border-width: 1.5px;
 }
+
+.app_name {
+  text-decoration: none;
+  color: white;
+}
