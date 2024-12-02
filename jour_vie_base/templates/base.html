@@ -2,35 +2,36 @@
 
 <!DOCTYPE html>
 <html lang="ja">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet"
-          type="text/css"
-          href='{% static "jour_vie_base/css/base.css" %}' />
 
-    <!--GoogleFontsから-->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" type="text/css" href='{% static "jour_vie_base/css/base.css" %}' />
 
-    {% block extra_style %}
-    {% endblock extra_style %}
+  <!--GoogleFontsから-->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
 
-    <title>{% block title %}{% endblock %}</title>
-  </head>
-  <body>
-    <header class="base_header">
-      {% block header %}
-      {% endblock %}
-    </header>
-    {% block contents %}
+  {% block extra_style %}
+  {% endblock extra_style %}
+
+  <title>{% block title %}{% endblock %}</title>
+</head>
+
+<body>
+  <header class="base_header">
+    {% block header %}
     {% endblock %}
-    <footer class="base_footer">
-      {% block footer %}
-      {% endblock %}
-    </footer>
-  </body>
+  </header>
+  {% block contents %}
+  {% endblock %}
+  <footer class="base_footer">
+    {% block footer %}
+    {% endblock %}
+  </footer>
+  {% block script %}
+  {% endblock %}
+</body>
+
 </html>
-
-

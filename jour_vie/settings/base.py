@@ -24,6 +24,9 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "pipeline",
+    # "tag登録機能を実装するためのパッケージ"
+    "dal",  # 必須: Django Autocomplete Light
+    "dal_select2",  # 必須: Select2用ウィジェット
     "jour_vie_base",
     # "accounts.apps.AccountsConfig",
     "accounts",

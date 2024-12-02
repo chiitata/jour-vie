@@ -3,8 +3,8 @@ from django.db.models import Q  # ,Max, OuterRef, Subquery,  Value
 from django.shortcuts import redirect, render
 from django.views import generic
 
-from jour_vie_base.forms import CommentUploadForm, VideoUploadForm
-from jour_vie_base.models import Comment, Follow, Like, Video
+from jour_vie_base.forms import CommentUploadForm, VideoForm
+from jour_vie_base.models import Comment, Follow, Like, Tag, Video
 
 # from django.contrib.auth.decorators import login_required
 # from django.db.models.functions import Coalesce
@@ -148,12 +148,20 @@ def handle_comment_upload(request, login_user, video, video_id):
 
 def upload_video_view(request):
     if request.method == "POST":
-        form = VideoUploadForm(request.POST, request.FILES)
+        form = VideoForm(request.POST, request.FILES)
         if form.is_valid():
             video = form.save(commit=False)
-            video.uploaded_by = request.user  # ログイン中のユーザーを設定
+            video.uploaded_by = request.user
             video.save()
-            return redirect("jour_vie_base:home")  # リダイレクト先
+            # タグを処理して関連付ける
+            tag_names = form.data.getlist("tags")
+            for tag in tag_names:
+                # タグを取得または新規作成
+                tag_obj, created = Tag.objects.get_or_create(tag_name=tag)
+                # ManyToManyFieldに追加
+                video.tags.add(tag_obj)
+
+            return redirect("jour_vie_base:home")
     else:
-        form = VideoUploadForm()
+        form = VideoForm()
     return render(request, "video_upload.html", {"form": form})

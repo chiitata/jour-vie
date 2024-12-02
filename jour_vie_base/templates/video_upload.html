@@ -1,39 +1,86 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block extra_style %}
+<style>
+  img.thumbnail {
+    max-width: 640px;
+    max-height: 480px;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 5px;
+    margin: 5px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+  }
+
+  .tag button {
+    background: none;
+    border: none;
+    margin-left: 10px;
+    cursor: pointer;
+    color: red;
+  }
+</style>
+
+{% endblock extra_style %}
 
 {% block header %}
-動画の投稿
+ここは固有ヘッダーです。
 {% endblock %}
 
 {% block contents %}
-<h1>Upload a Video</h1>
+
 <form method="post" enctype="multipart/form-data">
   {% csrf_token %}
-  {{ form.as_p }}
+
+  <label for="id_thumbnail">Thumbnail:</label>
+  <div>{{ form.thumbnail }}</div>
+  <figure id="figure" style="display: none">
+    <img src="" alt="" id="figureImage" style="max-width: 100%">
+  </figure>
+  <br>
+
+  <label for="id_video_path">Video Path:</label>
+  <div>{{ form.video_path }}</div>
+  <img class="thumbnail">
+  <br>
+
+  <label for="id_title">Title:</label>
+  <div>{{ form.title }}</div>
+  <br>
+
+  <label for="id_detail_text">Detail Text:</label>
+  <div>{{ form.detail_text }}</div>
+  <br>
+
+  <label for="id_tags">Tag:</label>
+  <div id="tag-list"></div>
+  <br>
+
   <button type="submit">Upload</button>
 </form>
-<h1>Register a New Tag</h1>
 
-<form method="post">
-  {% csrf_token %}
-  <div>
-    <label for="id_tag_name">Tag Name:</label>
-    <input type="text" name="tag_name" id="id_tag_name" required>
-  </div>
+<div>
+  <label for="tag-input">Tags:</label>
+  <input type="text" id="tag-input" placeholder="Enter a tag">
+  <button type="button" id="add-tag-btn">Add Tag</button>
+</div>
 
-  <button type="submit">Register Tag</button>
-</form>
+<div id="deleteimage">
+  <button style="display: none;" id="deletebtn">✖</button>
+</div>
 
-{% if tags %}
-<h2>Existing Tags</h2>
-<ul>
-  {% for tag in tags %}
-  <li>{{ tag.tag_name }}</li>
-  {% endfor %}
-</ul>
-{% endif %}
-
+<div>空白</div>
 {% endblock %}
 
 {% block footer %}
 ここは固有フッターです。
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'jour_vie_base/video_upload.js' %}"></script>
 {% endblock %}
